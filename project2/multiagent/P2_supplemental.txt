@@ -1,0 +1,32 @@
+Please Enter your team's full names and your answers to the questions marked by QS questions here!
+Will Ehrhart
+
+Q1.1: The original function just returned the game score, which doesn't account for where food or ghosts are relative 
+to Pacman. I improved it by adding a reciprocal food distance term (so closer food increases the score) and a ghost 
+penalty term (so being near a ghost decreases the score).
+
+Q1.2:
+I used reciprocal distance for food because 1/distance gets larger as food gets closer, naturally prioritizing nearby 
+food. For ghosts I started with -1/ghostDist but that wasn't aggressive enough, as Pacman was still comfortable getting 
+within 1-2 steps of a ghost. I switched to a hard penalty of -1000 for any ghost within distance 2, which forces Pacman 
+to treat close ghosts as nearly catastrophic rather than just mildly bad.
+
+Q2.1:
+The algorithm works by minimaxing at each node depending on whose turn it is. It stops recursing when the game is won, 
+lost, or the depth limit is reached. It works because it assumes ghosts play perfectly, so Pacman's chosen action is 
+the best response to the worst case behavior.
+
+Q3.1:
+Alpha-beta pruning skips branches that cannot change the final result, so the minimax values are identical to plain
+minimax.
+Q3.2
+The first action encountered wins ties, because subsequent equal values never satisfy the strict condition v > alpha 
+and therefore never update the best action.
+
+Q4.1:
+The algorithm works by checking and either maxing or averaging at each node depending on whose turn it is. It stops 
+recursing when the game is won, lost, or the depth limit is reached. It works because it models ghosts as choosing 
+randomly, so Pacman's chosen action is the best response to the expected (average) ghost behavior rather than worst case.
+
+Q5.1: This evaluation function is better because it chases scared ghosts instead of avoiding them, penalizes remaining 
+food count to encourage faster clearing, and evaluates states directly rather than state-action pairs.

@@ -1,0 +1,50 @@
+Answer questions marked as "QS"
+
+QS1.1:
+DFS uses a stack, which is LIFO. That fits because you keep following the newest path deeper until you hit a dead 
+end, then you backtrack.
+
+QS1.2:
+The exploration order matches DFS as it commits down a branch quickly, then backtracks when it hits dead ends. 
+Pacman does not physically visit every explored square on the final route, because DFS explores many branches that 
+end up being discarded; the returned action list is only the successful branch to the goal, not the full exploration 
+trace. DFS is not least-cost, so the path can be longer than necessary.
+
+QS2.1:
+BFS uses a queue, which is FIFO. That makes it expand in like layers from the start, so with cost 1 per move it gives 
+the shortest path in number of actions.
+
+QS3.1:
+I used the provided cost functions from the stayEast and StayWest with UCS. The design is that positions are weighted 
+exponentially by x-coordinate:
+StayEast: cost = 0.5 ** x, which encourages moving east as a larger x makes cost smaller
+StayWest: cost = 2 ** x encourages moving west as a larger x makes cost bigger
+UCS then finds the minimum total accumulated cost path under those weights
+
+QS4.1:
+nullHeuristic is always 0, so A* turns into UCS (since f = g). It still finds the optimal path, just explores more. 
+Manhattan distance is a better guide because it gives a real estimate of how far you are, so A* expands fewer states.
+
+QS5.1:
+State representation: (pacmanPosition, visitedCornersTuple) where pacmanPosition is (x, y) and
+visitedCornersTuple is a 4-boolean tuple marking which of the four corners have been reached.
+
+QS5.2:
+Implementation summary:
+getStartState() builds the boolean tuple based on whether the starting position is already a corner.
+isGoalState() returns true when all four booleans are true.
+getSuccessors() moves in the four directions when legal, updates the position, and if the new position is a corner it 
+flips the corresponding boolean to true. Each successor has step cost 1.
+
+QS6.1:
+Heuristic: max Manhattan distance to any corner i still need.
+Strong: super fast and always underestimates.
+Weak: ignores walls and the fact you have to hit multiple corners, so it can be way too small.
+Consistency: should be consistent since one move changes Manhattan distance to any fixed corner by at most 1, and taking 
+the max keeps that behavior.
+
+QS7.1:
+Heuristic: maze distance to the farthest remaining food dot (BFS-based) with caching in heuristicInfo.
+Strong: maze distance respects walls, and farthest dot gives a solid lower bound. caching saves time.
+Weak: still doesn’t account for the best order to collect dots, so it can underestimate.
+Consistency: should be consistent because maze distance to a dot changes by at most 1 per move, and I take the max over dots.

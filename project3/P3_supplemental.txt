@@ -1,0 +1,49 @@
+
+######################
+# Supplemental Questions #
+######################
+
+
+Answer the supplemental questions here! Make sure you follow the format if it is asked
+Q1#######################
+QS1.1: I looped through all the possible actions for the given state then compute the Q value for each using 
+computeQValueFromValues, then track the action with the highest Q-value, and return that action. If the state 
+is terminal (check if no actions), I return None so it doesnt break
+
+QS1.2: I initialized a sum to 0, then looped through all (nextState, probability) pairs for the given state and 
+action using getTransitionStatesAndProbs. For each, I added prob * (reward + discount * V(nextState)) to the sum, 
+which is the Bellman equation for Q-values. This gives the expected value of taking that action from that state.
+
+Q3#######################
+
+QS3.1:  tuned the three parameters based on what behavior I wanted. Discount controls how far-sighted the agent 
+is meaning low discount makes the close exit more attractive, high discount makes the distant +10 exit worth pursuing. 
+Noise controls cliff risk, so low noise lets the agent safely risk the cliff, high noise forces it to take the safer 
+upper path. Living reward controls whether the agent wants to exit at all and by giving it a large positive living 
+reward the agent will avoid all exits forever.
+Q5#######################
+QS5.1: For the Q-learning agent I set up a Counter to store all the Q-values defaulting to 0. getQValue just looks up 
+the (state, action) pair in that counter. computeValueFromQValues loops through all legal actions and returns the 
+max Q-value, or 0 if there are no actions (terminal state). computeActionFromQValues does the same but returns the 
+action instead of the value. getAction does epsilon-greedy flip a coin with probability epsilon, if heads pick a 
+random action, otherwise go with the best action from computeActionFromQValues. update does the Q-learning formula: 
+take the old Q-value and nudge it toward the new estimate using the learning rate alpha.
+
+QS5.2 Screenshot file: aiproject3-5-2.png
+With noise=0.2 the Q-values after 5 episodes are way more sparse compared to the no-noise case. Only the states right 
+next to the exits have non-zero values: 0.88 near the +1 exit, -0.75 near the -1 exit, and a couple small values 
+like 0.45 and -0.23 in adjacent states. Most of the grid is still 0.00 because the noise keeps randomly knocking the 
+agent into unintended states, so it can't consistently learn the value of states further from the exits in just 5 episodes. 
+Basically noise slows down learning and makes the Q-values noisier and less reliable overall.
+
+Q6#######################
+QS6.1: With epsilon=0.1 the agent mostly exploits its current best policy and only explores 10% of the time, so it 
+converges to good Q-values pretty quickly and the behavior looks clean. With epsilon=0.9 it's basically just exploring 
+randomly almost every step, so even after 100 episodes it hasn't really learned anything useful and the average returns 
+are way lower. Yeah, it matches what you'd expect, high epsilon = more exploration but worse short-term performance.
+QS6.2 [optional]:
+
+
+
+
+
